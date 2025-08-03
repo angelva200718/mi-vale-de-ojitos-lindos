@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Estrella</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <div class="cielo">
+  <div class="luna"></div>
+
+  <!-- Muchas estrellitas -->
+  <div class="estrella estrella1"></div>
+  <div class="estrella estrella2"></div>
+  <div class="estrella estrella3"></div>
+  <div class="estrella estrella4"></div>
+  <div class="estrella estrella5"></div>
+  <div class="estrella estrella6"></div>
+  <div class="estrella estrella7"></div>
+  <div class="estrella estrella8"></div>
+  <div class="estrella estrella9"></div>
+  <div class="estrella estrella10"></div>
+
+  <!-- Estrella fugaz -->
+  <div class="estrella-fugaz"></div>
+</div>
+
+</div>
+  <div class="contenedor">
+    <h1>🌙 Para Ti, Mi Vale 🌙</h1>
+    <img src="https://i.postimg.cc/02r0bL9V/561036-DA-C8-CC-4-A63-B228-08-E59148362-E.jpg" alt="Foto especial" class="foto" />
+    <p>Holaaa mi vale, espero la pases bien con tu familia este dia tan especial, feliz cumpleaños mi niña de ojitos bonitos tqm ♥  </p>
+    
+   
+    
+ <!-- Audio -->
+<audio id="musica" src="https://www.dropbox.com/scl/fi/rr7tveshv2h6wnfyrxnju/Caf-Tacvba-Eres-Video-Oficial-CafeTacubaVEVO.mp3?rlkey=vhqhfaq1fpkld36bbsu9j49s9&st=rcifdnfx&raw=1" autoplay loop></audio>
+
+<!-- Letras sincronizadas -->
+<div class="letras-musica" id="letrasContainer">
+  <p id="lineaLetra">🎵</p>
+</div>
+
+
+    <div class="botones-musica">
+      <button onclick="document.getElementById('musica').play()">🎵 Reproducir Música</button>
+      <button onclick="document.getElementById('musica').pause()">⏸️ Pausar Música</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Café Tacvba - Eres</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    #letra {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      max-width: 300px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      font-size: 1.2em;
+      font-style: italic;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+
+  <div id="letra">Cargando letra...</div>
+
+  <script>
+    const letras = [
+      { tiempo: 26, texto: "Eres" },
+      { tiempo: 30, texto: "Lo que más quiero en este mundo, eso eres" },
+      { tiempo: 35, texto: "Mi pensamiento más profundo, también eres" },
+      { tiempo: 40, texto: "Tan solo dime lo que hago, aquí me tienes" },
+
+      { tiempo: 49, texto: "Eres" },
+      { tiempo: 56, texto: "Cuando despierto, lo primero, eso eres" },
+      { tiempo: 62, texto: "Lo que a mi vida le hace falta si no vienes" },
+      { tiempo: 68, texto: "Lo único precioso que en mi mente habita hoy" },
+
+      { tiempo: 76, texto: "¿Qué más puedo decirte?" },
+      { tiempo: 79, texto: "Tal vez puedo mentirte sin razón" },
+      { tiempo: 86, texto: "Pero lo que hoy siento" },
+      { tiempo: 89, texto: "Es que sin ti, estoy muerto, pues eres" },
+      { tiempo: 97, texto: "Lo que más quiero en este mundo, eso eres" },
+
+      { tiempo: 130, texto: "Eres" },
+      { tiempo: 134, texto: "El tiempo que comparto, eso eres" },
+      { tiempo: 140, texto: "Lo que la gente promete cuando se quiere" },
+      { tiempo: 146, texto: "Mi salvación, mi esperanza y mi fe" },
+
+      { tiempo: 158, texto: "Soy" },
+      { tiempo: 161, texto: "El que quererte quiere como nadie, soy" },
+      { tiempo: 166, texto: "El que te llevaría el sustento día a día, día a día" },
+      { tiempo: 172, texto: "El que por ti daría la vida, ese soy" },
+
+      { tiempo: 182, texto: "Aquí estoy a tu lado" },
+      { tiempo: 184, texto: "Y espero aquí sentado hasta el final" },
+      { tiempo: 186, texto: "No te has imaginado" },
+      { tiempo: 191, texto: "Lo que por ti he esperado, pues eres" },
+      { tiempo: 207, texto: "Lo que yo amo en este mundo, eso eres" },
+      { tiempo: 212, texto: "Cada minuto en lo que pienso, eso eres" },
+      { tiempo: 226, texto: "Lo que más cuido en este mundo, eso eres" }
+    ];
+
+    const audio = document.getElementById("musica");
+    const contenedorLetra = document.getElementById("letra");
+    let index = 0;
+
+    function actualizarLetra() {
+      if (index < letras.length && audio.currentTime >= letras[index].tiempo) {
+        contenedorLetra.textContent = letras[index].texto;
+        index++;
+      }
+    }
+
+    audio.addEventListener("timeupdate", actualizarLetra);
+
+    audio.addEventListener("play", () => {
+      index = 0;
+      contenedorLetra.textContent = "";
+    });
+
+    window.onload = () => {
+      audio.play().catch(e => {
+        contenedorLetra.textContent = "Haz clic para iniciar la música";
+        document.body.addEventListener("click", () => {
+          audio.play();
+        }, { once: true });
+      });
+    };
+  </script>
+
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
